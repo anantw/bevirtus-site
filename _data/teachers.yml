@@ -1,0 +1,17 @@
+# The three teachers shown on Home and Start here.
+# slug is used for the philosopher page once show_philosopher_pages is on.
+- name: Marcus Aurelius
+  slug: marcus-aurelius
+  image: /assets/img/busts/marcus.jpg
+  short: Roman emperor, 121–180 CE. Wrote the Meditations as private notes to himself.
+  long: Roman emperor, 121–180 CE. His Meditations were private notes, never meant to be read by anyone else.
+- name: Seneca
+  slug: seneca
+  image: /assets/img/busts/seneca.jpg
+  short: Statesman and writer, c. 4 BCE–65 CE. Wrote letters on how to live, and how to meet the end well.
+  long: Statesman, playwright and adviser to Nero, c. 4 BCE–65 CE. His letters to a friend read like advice from a wise older brother.
+- name: Epictetus
+  slug: epictetus
+  image: /assets/img/busts/epictetus.jpg
+  short: Born enslaved, became a teacher, c. 50–135 CE. His lessons survive as the Discourses and the Handbook.
+  long: Born enslaved, freed, then a teacher, c. 50–135 CE. A student wrote down his lessons as the Discourses and the Handbook.

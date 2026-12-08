@@ -1,0 +1,64 @@
+# bevirtus.org — site settings
+# GitHub Pages builds this site with Jekyll every time you push.
+
+title: BeVirtus
+tagline: Become who you choose to be
+description: Old Stoic ideas, told as stories and plain essays, each with one small thing to try today.
+url: https://bevirtus.org
+baseurl: ""
+lang: en
+
+author:
+  name: Theodoros
+  url: /about/
+
+# Contact. Make sure this mailbox exists before launch.
+email: hello@bevirtus.org
+
+# The BeVirtus iPhone app
+app:
+  id: "6828806752"
+  store_url: https://apps.apple.com/us/app/bevirtus-stoic-daily-practice/id6828806752
+  regions: US and Canada
+  min_ios: "18"
+
+# Legal pages for the app (kept on infilogicsystems.com, which the app links to)
+legal:
+  company: Infilogic Systems LLP
+  privacy_app: https://infilogicsystems.com/privacy/#bevirtus
+  terms_app: https://infilogicsystems.com/terms/
+
+# Phase switches. Turn a section on only when it has real content.
+show_philosopher_pages: false   # Phase 2: when each philosopher has 3+ pieces
+show_theme_pages: false         # Phase 2: when each theme has 3+ pieces
+
+collections:
+  stories:
+    output: true
+    permalink: /stories/:name/
+  essays:
+    output: true
+    permalink: /essays/:name/
+
+defaults:
+  - scope: { path: "", type: stories }
+    values: { layout: piece, kind: Story }
+  - scope: { path: "", type: essays }
+    values: { layout: piece, kind: Essay }
+  - scope: { path: "" }
+    values: { layout: page }
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - WRITING.md
+  - Gemfile
+  - Gemfile.lock
+  - _templates
+  - vendor

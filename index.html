@@ -1,0 +1,134 @@
+---
+layout: default
+title: BeVirtus
+body_class: home
+---
+{%- assign all = site.stories | concat: site.essays | where_exp: "d", "d.published != false" | sort: "date" | reverse -%}
+{%- assign newest = all | first -%}
+{%- assign starters = all | where_exp: "d", "d.start" | sort: "start" -%}
+
+<section class="hero wrap">
+  <div class="hero__text">
+    <p class="kicker" data-enter>Stoic stories and essays</p>
+    <h1 class="h-hero" data-enter>Become who you choose to be</h1>
+    <p class="lead" data-enter>Old Stoic ideas, told as stories and plain essays, each with one small thing to try today. Written by {{ site.author.name }}.</p>
+    <div class="row-btns" data-enter>
+      {%- if newest %}
+      <a class="btn btn--primary" href="{{ newest.url | relative_url }}">Read the newest {{ newest.kind | downcase }}</a>
+      <a class="btn btn--ghost" href="{{ '/start/' | relative_url }}">Start here</a>
+      {%- else %}
+      <a class="btn btn--primary" href="{{ '/start/' | relative_url }}">Start here</a>
+      <a class="btn btn--ghost" href="{{ '/app/' | relative_url }}">Get the app</a>
+      {%- endif %}
+    </div>
+    <div class="practice" data-enter>
+      <div class="practice__top">
+        <p class="kicker kicker--muted">One small practice</p>
+        <div class="practice__dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+      </div>
+      <p class="practice__line" data-practice aria-live="polite">Before you react today, ask: is this in my control?</p>
+      <template data-practice-lines>
+        <span>Before you react today, ask: is this in my control?</span>
+        <span>Name one thing you do not control, and leave it there.</span>
+        <span>When someone is rude, picture the hard morning they may be having.</span>
+        <span>Tonight, ask what you did well and what you will do better.</span>
+      </template>
+    </div>
+  </div>
+  <div class="hero__art">
+    <div class="hero__arch"><img src="{{ '/assets/img/photos/arch.jpg' | relative_url }}" alt="A stone arch above a quiet sea at dusk" width="552" height="1200" fetchpriority="high" data-drift></div>
+    <img class="hero__phone" src="{{ '/assets/img/app/phone-today.webp' | relative_url }}" alt="The BeVirtus app on iPhone, showing today's passage and practice" width="560" height="1193" data-float>
+  </div>
+</section>
+
+{%- if newest %}
+<section class="wrap section section--tight">
+  <a class="feature" href="{{ newest.url | relative_url }}" data-reveal>
+    <span class="feature__img"><img src="{{ newest.image | relative_url }}" alt="{{ newest.image_alt | escape }}" width="900" height="1200" loading="lazy"></span>
+    <span class="feature__text">
+      <span class="kicker">Newest {{ newest.kind | downcase }}</span>
+      <span class="feature__title">{{ newest.title }}</span>
+      <span class="feature__hook">{{ newest.hook }}</span>
+      {%- assign words = newest.content | strip_html | number_of_words -%}
+      {%- assign mins = words | divided_by: 220 | floor | plus: 1 -%}
+      <span class="card__meta">By {{ site.author.name }} · {{ newest.read_time | default: mins }} min read{% for ph in newest.philosophers %} · {{ ph }}{% endfor %}{% if newest.themes.first %} · {{ newest.themes.first }}{% endif %}</span>
+      <span class="link-strong">Read the {{ newest.kind | downcase }} →</span>
+    </span>
+  </a>
+</section>
+{%- endif %}
+
+{%- if starters.size > 0 %}
+<section class="wrap section">
+  <div class="section__head" data-reveal>
+    <h2 class="h-section">New to Stoicism? Start here</h2>
+    <a class="link-strong" href="{{ '/start/' | relative_url }}">The full guide →</a>
+  </div>
+  <div class="grid-3">
+    {%- for d in starters limit: 3 %}
+    {% include card.html piece=d delay=forloop.index0 %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="quote-band" aria-label="A line from Marcus Aurelius">
+  <img class="quote-band__bg" src="{{ '/assets/img/photos/colonnade.jpg' | relative_url }}" alt="" width="1254" height="1254" loading="lazy">
+  <div class="wrap quote-band__in" data-reveal>
+    <p class="kicker kicker--light">Marcus Aurelius · Meditations 8.47</p>
+    <blockquote class="quote-band__quote">“It is not this thing that disturbs thee, but thy own judgement about it.”</blockquote>
+    <p class="quote-band__note">And it is in your power to change that judgment now. Nearly every piece on this site comes back to this one line.</p>
+    <p class="quote-band__cite">Translated by George Long, 1862</p>
+  </div>
+</section>
+
+<section class="band-surface">
+  <div class="wrap section">
+    <h2 class="h-section" data-reveal>Three teachers</h2>
+    <p class="section__sub">Most pieces here begin with one of them.</p>
+    <div class="grid-3">
+      {%- for t in site.data.teachers %}
+      {%- if site.show_philosopher_pages %}
+      <a class="teacher" href="{{ '/philosophers/' | append: t.slug | append: '/' | relative_url }}" data-reveal data-delay="{{ forloop.index0 }}">
+      {%- else %}
+      <div class="teacher" data-reveal data-delay="{{ forloop.index0 }}">
+      {%- endif %}
+        <span class="teacher__img"><img src="{{ t.image | relative_url }}" alt="Marble bust of {{ t.name }}" width="720" height="720" loading="lazy"></span>
+        <h3 class="teacher__name">{{ t.name }}</h3>
+        <p class="muted">{{ t.short }}</p>
+      {%- if site.show_philosopher_pages %}</a>{% else %}</div>{% endif %}
+      {%- endfor %}
+    </div>
+    {%- if site.show_theme_pages %}
+    <h2 class="h-sub">Read by theme</h2>
+    <nav class="chips" aria-label="Themes">
+      {%- for th in site.data.themes %}
+      <a class="chip" href="{{ '/themes/' | append: th | slugify | append: '/' | relative_url }}">{{ th }}</a>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="coins" aria-labelledby="coins-h">
+  <div class="wrap coins__head" data-reveal>
+    <div>
+      <p class="kicker">Only in the app</p>
+      <h2 id="coins-h" class="h-section">Twelve bronze coins to earn</h2>
+      <p class="coins__lead">Keep your daily practice and earn the coin of a Stoic teacher at streak days 3, 7, 14, 21, 30 and on to 365.</p>
+    </div>
+    <a class="btn btn--ghost" href="{{ '/app/' | relative_url }}">See the app</a>
+  </div>
+  <div class="marquee">
+    <div class="marquee__track">
+      {%- for c in site.data.coins %}
+      <figure class="coin"><img src="{{ '/assets/img/coins/' | append: c.file | append: '.webp' | relative_url }}" alt="Bronze coin of {{ c.name }}" width="200" height="200" loading="lazy"><figcaption>{{ c.name }}</figcaption></figure>
+      {%- endfor %}
+      {%- for c in site.data.coins %}
+      <figure class="coin" aria-hidden="true"><img src="{{ '/assets/img/coins/' | append: c.file | append: '.webp' | relative_url }}" alt="" width="200" height="200" loading="lazy"><figcaption>{{ c.name }}</figcaption></figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% include app-band.html %}

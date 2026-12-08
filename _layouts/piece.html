@@ -1,0 +1,90 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 220 | floor | plus: 1 -%}
+{%- assign updated = page.updated | default: page.date -%}
+<article class="piece">
+  <header class="wrap wrap--piece piece__head">
+    <p class="kicker">{{ page.kind }}{% for ph in page.philosophers %} · {{ ph }}{% endfor %}{% if page.themes.first %} · {{ page.themes.first }}{% endif %}</p>
+    <h1 class="h-piece">{{ page.title }}</h1>
+    {%- if page.hook %}<p class="piece__hook">{{ page.hook }}</p>{% endif %}
+    <p class="piece__byline">By <a href="{{ '/about/' | relative_url }}">{{ site.author.name }}</a> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time> · {{ page.read_time | default: mins }} min read</p>
+  </header>
+  {%- if page.image %}
+  <div class="wrap wrap--wide">
+    <img class="piece__hero" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="1600" height="800" fetchpriority="high">
+  </div>
+  {%- endif %}
+
+  <div class="wrap wrap--text prose prose--serif piece__body">
+{{ content }}
+
+    {%- if page.idea %}
+    <aside class="idea" aria-label="The Stoic idea">
+      <p class="kicker">The Stoic idea</p>
+      <blockquote>“{{ page.idea.quote }}”</blockquote>
+      <p class="idea__cite">{{ page.idea.author }} · {{ page.idea.work }}{% if page.idea.section %} {{ page.idea.section }}{% endif %}{% if page.idea.translator %} · translated by {{ page.idea.translator }}{% endif %}</p>
+    </aside>
+    {%- endif %}
+
+    {%- if page.today %}
+    <h2>What it means today</h2>
+    {{ page.today | markdownify }}
+    {%- endif %}
+
+    {%- if page.try %}
+    <aside class="try" aria-label="Try this today">
+      <p class="kicker">Try this today</p>
+      <p>{{ page.try }}</p>
+    </aside>
+    {%- endif %}
+
+    {%- assign none = "" | split: "" -%}
+    {%- assign tag_ph = page.philosophers | default: none -%}
+    {%- assign tag_th = page.themes | default: none -%}
+    {%- assign tags = tag_ph | concat: tag_th -%}
+    {%- if tags.size > 0 or page.updated %}
+    <p class="piece__filed">{% if tags.size > 0 %}Filed under {{ tags | join: " · " }}.{% endif %}{% if page.updated %} Updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: '%-d %B %Y' }}</time>.{% endif %}</p>
+    {%- endif %}
+  </div>
+</article>
+
+{%- assign pool = site.stories | concat: site.essays | where_exp: "d", "d.url != page.url" -%}
+{%- assign related = "" | split: "" -%}
+{%- for d in pool -%}
+  {%- assign hit = false -%}
+  {%- for t in d.themes -%}{%- if page.themes contains t -%}{%- assign hit = true -%}{%- endif -%}{%- endfor -%}
+  {%- for ph in d.philosophers -%}{%- if page.philosophers contains ph -%}{%- assign hit = true -%}{%- endif -%}{%- endfor -%}
+  {%- if hit -%}{%- assign related = related | push: d -%}{%- endif -%}
+{%- endfor -%}
+{%- if related.size < 3 -%}
+  {%- for d in pool -%}{%- unless related contains d -%}{%- assign related = related | push: d -%}{%- endunless -%}{%- endfor -%}
+{%- endif -%}
+{%- if related.size > 0 %}
+<section class="wrap section" aria-labelledby="next-h">
+  <h2 id="next-h" class="h-section h-section--sm">Read next</h2>
+  <div class="grid-3">
+    {%- for d in related limit: 3 %}
+    {% include card.html piece=d short=true delay=forloop.index0 %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+{% include app-band.html %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.hook | default: page.description | jsonify }},
+  "image": {{ page.image | default: '/assets/img/og-default.jpg' | absolute_url | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ updated | date_to_xmlschema | jsonify }},
+  "author": { "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ '/about/' | absolute_url | jsonify }} },
+  "publisher": { "@type": "Organization", "name": {{ site.legal.company | jsonify }}, "logo": { "@type": "ImageObject", "url": {{ '/assets/img/icon-512.png' | absolute_url | jsonify }} } },
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }}
+}
+</script>

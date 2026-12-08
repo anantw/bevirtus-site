@@ -1,0 +1,35 @@
+{%- assign has_stories = site.stories | where_exp: "d", "d.published != false" | size -%}
+{%- assign has_essays = site.essays | where_exp: "d", "d.published != false" | size -%}
+<footer class="site-footer">
+  <div class="wrap site-footer__in">
+    <div class="site-footer__brand">
+      <p class="site-footer__name"><img src="{{ '/assets/img/icon-96.png' | relative_url }}" alt="" width="32" height="32"> BeVirtus</p>
+      <p class="muted">Stoic stories, essays and a daily practice app. {{ site.tagline }}.</p>
+      <a class="link-strong" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </div>
+    <div class="site-footer__cols">
+      <div>
+        <p class="kicker kicker--muted">Read</p>
+        {%- if has_stories > 0 %}<a href="{{ '/stories/' | relative_url }}">Stories</a>{% endif %}
+        {%- if has_essays > 0 %}<a href="{{ '/essays/' | relative_url }}">Essays</a>{% endif %}
+        <a href="{{ '/start/' | relative_url }}">Start here</a>
+        <a href="{{ '/sources/' | relative_url }}">Sources</a>
+      </div>
+      <div>
+        <p class="kicker kicker--muted">App</p>
+        <a href="{{ '/app/' | relative_url }}">The app</a>
+        <a href="{{ '/support/' | relative_url }}">Support</a>
+        <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+        <a href="{{ '/terms/' | relative_url }}">Terms</a>
+      </div>
+      <div>
+        <p class="kicker kicker--muted">More</p>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="site-footer__legal">© {{ site.time | date: '%Y' }} {{ site.legal.company }}. Writing by {{ site.author.name }}. Images are AI-made illustrations.</p>
+  </div>
+</footer>

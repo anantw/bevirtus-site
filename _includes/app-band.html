@@ -1,0 +1,18 @@
+<section class="app-band" aria-labelledby="app-band-h">
+  <div class="wrap app-band__in">
+    <div class="app-band__text" data-reveal>
+      <img class="app-band__icon" src="{{ '/assets/img/icon-96.png' | relative_url }}" alt="BeVirtus app icon" width="72" height="72" loading="lazy">
+      <p class="kicker kicker--light">The BeVirtus app</p>
+      <h2 id="app-band-h" class="h-section">Practice one idea a day</h2>
+      <p class="app-band__lead">Every piece here ends with one small thing to try. The app gives you one each morning: a short passage, a practice, and a check-in at night. About a minute a day.</p>
+      <div class="row-btns">
+        {% include app-store-button.html dark=true %}
+        <a class="link-light" href="{{ '/app/' | relative_url }}">See what's inside →</a>
+      </div>
+      <p class="app-band__note">Free on iPhone in the {{ site.app.regions }} · iOS {{ site.app.min_ios }} or later</p>
+    </div>
+    <div class="app-band__phone">
+      <img src="{{ '/assets/img/app/phone-today-top.webp' | relative_url }}" alt="The BeVirtus Today screen with a passage from Marcus Aurelius" width="480" height="735" loading="lazy">
+    </div>
+  </div>
+</section>

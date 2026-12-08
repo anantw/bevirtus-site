@@ -1,0 +1,87 @@
+---
+layout: default
+title: The BeVirtus app
+permalink: /app/
+description: BeVirtus is a one-minute daily Stoic practice for iPhone. Read one short passage, try one small action, then check in. Free to start, with Premium when you want more.
+---
+<section class="hero hero--app wrap">
+  <div class="hero__text">
+    <p class="kicker" data-enter>The BeVirtus app</p>
+    <h1 class="h-hero h-hero--app" data-enter>One Stoic idea a day, on your iPhone</h1>
+    <p class="lead" data-enter>Read one short passage, try one small action, then check in: Kept, Partly or Missed. About a minute a day.</p>
+    <div class="row-btns" data-enter>{% include app-store-button.html %}</div>
+    <p class="fine" data-enter>Free to start · Premium from $29.99 a year · iPhone, iOS {{ site.app.min_ios }} or later · {{ site.app.regions }}</p>
+  </div>
+  <div class="hero__shot">
+    <img src="{{ '/assets/img/app/phone-today.webp' | relative_url }}" alt="The BeVirtus Today screen: a passage from Marcus Aurelius, a plain-words note and the day's practice" width="560" height="1193" fetchpriority="high" data-float>
+  </div>
+</section>
+
+<section class="band-surface">
+  <div class="wrap section">
+    <h2 class="h-section" data-reveal>What's inside</h2>
+    <div class="features">
+      <div data-reveal><p class="numeral">I</p><h3>Today's passage</h3><p class="muted">A few lines from Marcus Aurelius, Seneca or Epictetus, with a plain-words note and one practice to try.</p></div>
+      <div data-reveal data-delay="1"><p class="numeral">II</p><h3>Widgets and Lock Screen</h3><p class="muted">See today's idea without opening the app. Check in from the Home Screen, Control Center or Siri.</p></div>
+      <div data-reveal data-delay="2"><p class="numeral">III</p><h3>Evening review</h3><p class="muted">Three questions before sleep, the way Seneca closed his day. Your answers stay in your journal.</p></div>
+      <div data-reveal><p class="numeral">IV</p><h3>Eight 7-day paths</h3><p class="muted">A week each on control, anger, worry, difficult people, setbacks, discipline, enough, and loss and change.</p></div>
+      <div data-reveal data-delay="1"><p class="numeral">V</p><h3>Coins and ranks</h3><p class="muted">Earn a bronze coin of a Stoic teacher at streak days 3, 7, 14, 21, 30 and on to 365.</p></div>
+      <div data-reveal data-delay="2"><p class="numeral">VI</p><h3>Every source named</h3><p class="muted">Each passage shows its author, work and translator. Nothing made up, nothing borrowed without credit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2 class="h-section" data-reveal>A look around</h2>
+  <div class="shots">
+    <img src="{{ '/assets/img/app/shot-widget.jpg' | relative_url }}" alt="Check in from a Home Screen widget" width="600" height="1304" loading="lazy" data-reveal>
+    <img src="{{ '/assets/img/app/shot-evening.jpg' | relative_url }}" alt="The evening review" width="600" height="1304" loading="lazy" data-reveal data-delay="1">
+    <img src="{{ '/assets/img/app/shot-path-anger.jpg' | relative_url }}" alt="A 7-day path on anger" width="600" height="1304" loading="lazy" data-reveal data-delay="2">
+    <img src="{{ '/assets/img/app/shot-coins.jpg' | relative_url }}" alt="Bronze coins earned with a streak" width="600" height="1304" loading="lazy" data-reveal data-delay="3">
+  </div>
+</section>
+
+<section class="band-surface">
+  <div class="wrap section">
+    <h2 class="h-section">Free, with Premium when you want more</h2>
+    <p class="section__sub">No account needed. No ads.</p>
+    <div class="plans">
+      <div class="plan" data-reveal>
+        <h3>Free</h3>
+        <p class="plan__price">Always free</p>
+        <ul>
+          <li>Today's passage, practice and check-in</li>
+          <li>Lock Screen widget</li>
+          <li>Evening review, last 7 days of journal</li>
+          <li>The "Dichotomy of control" path in full</li>
+        </ul>
+      </div>
+      <div class="plan plan--main" data-reveal data-delay="1">
+        <h3>Premium</h3>
+        <p class="plan__price"><strong>$29.99</strong> a year, 7 days free · or $6.99 a month</p>
+        <ul>
+          <li>Check in from widgets, Control Center and Siri</li>
+          <li>Every day of all eight paths</li>
+          <li>Practice again, weekly review, full journal</li>
+          <li>Bronze theme and unlimited favorites</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="{{ site.app.store_url }}">Get BeVirtus</a>
+      </div>
+      <div class="plan" data-reveal data-delay="2">
+        <h3>Lifetime</h3>
+        <p class="plan__price"><strong>$89.99</strong> once</p>
+        <ul>
+          <li>Everything in Premium, for good</li>
+          <li>Shareable with your family through Family Sharing</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine fine--wide">Prices in US dollars; Canadian prices show in the App Store. Subscriptions renew automatically unless turned off at least 24 hours before the period ends. Manage or cancel in your Apple account settings. See the <a href="{{ site.legal.terms_app }}">terms of use</a> and <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
+  </div>
+</section>
+
+<section class="wrap wrap--text section" aria-labelledby="faq-h">
+  <h2 id="faq-h" class="h-section">Questions</h2>
+  {% include faq.html %}
+  <p class="muted faq-more">More help on the <a href="{{ '/support/' | relative_url }}">support page</a>.</p>
+</section>

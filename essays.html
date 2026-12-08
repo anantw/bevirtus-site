@@ -1,0 +1,21 @@
+---
+layout: default
+title: Essays
+permalink: /essays/
+description: Plain essays on Stoic ideas about meaning, control, anger, worry and mortality, each with one small thing to try today.
+---
+{%- assign list = site.essays | where_exp: "d", "d.published != false" | sort: "date" | reverse -%}
+<header class="wrap wrap--text text-page__head">
+  <p class="kicker">Essays</p>
+  <h1 class="h-page">Essays</h1>
+  <p class="lead">Plain essays on what the Stoics thought about meaning and how to live, each with one small thing to try today.</p>
+</header>
+<section class="wrap section section--tight">
+  <div class="grid-3">
+    {%- for d in list %}
+    {% include card.html piece=d delay=forloop.index0 %}
+    {%- endfor %}
+  </div>
+  {%- if list.size == 0 %}<p class="muted">New essays are added here as they are written. <a href="{{ '/start/' | relative_url }}">Start here</a> in the meantime.</p>{% endif %}
+</section>
+{% include app-band.html %}

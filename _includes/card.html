@@ -1,0 +1,12 @@
+{%- assign p = include.piece -%}
+{%- assign words = p.content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 220 | floor | plus: 1 -%}
+<a class="card" href="{{ p.url | relative_url }}" data-reveal{% if include.delay %} data-delay="{{ include.delay }}"{% endif %}>
+  <span class="card__img"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}" width="900" height="675" loading="lazy"></span>
+  <span class="kicker">{{ p.kind }}{% if p.themes.first %} · {{ p.themes.first }}{% endif %}</span>
+  <span class="card__title">{{ p.title }}</span>
+  {%- unless include.short %}
+  <span class="card__hook">{{ p.hook }}</span>
+  {%- endunless %}
+  <span class="card__meta">{{ p.read_time | default: mins }} min read</span>
+</a>

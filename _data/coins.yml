@@ -1,0 +1,13 @@
+# The twelve streak coins from the app, in the order they are shown.
+- { name: Marcus Aurelius, file: marcus }
+- { name: Seneca, file: seneca }
+- { name: Epictetus, file: epictetus }
+- { name: Zeno of Citium, file: zeno }
+- { name: Cleanthes, file: cleanthes }
+- { name: Chrysippus, file: chrysippus }
+- { name: Musonius Rufus, file: musonius }
+- { name: Cato the Younger, file: cato }
+- { name: Panaetius, file: panaetius }
+- { name: Posidonius, file: posidonius }
+- { name: Diogenes of Babylon, file: diogenes }
+- { name: Hierocles, file: hierocles }

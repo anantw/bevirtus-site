@@ -1,0 +1,52 @@
+{%- assign page_title = page.title | default: site.title -%}
+{%- if page.url == "/" -%}{%- assign full_title = site.title | append: " · " | append: site.tagline -%}{%- else -%}{%- assign full_title = page_title | append: " · " | append: site.title -%}{%- endif -%}
+{%- assign page_desc = page.description | default: page.hook | default: site.description | strip_html | normalize_whitespace | truncate: 200 -%}
+{%- assign page_image = page.image | default: "/assets/img/og-default.jpg" -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ page_desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<meta name="theme-color" content="#e9e4da">
+<meta name="color-scheme" content="light">
+
+<!-- One-tap "Get" banner for BeVirtus in iPhone Safari -->
+<meta name="apple-itunes-app" content="app-id={{ site.app.id }}">
+
+<!-- Link previews (iMessage, WhatsApp, social) -->
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page_image | absolute_url }}">
+<meta property="og:type" content="{% if page.collection %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ page_desc | escape }}">
+<meta name="twitter:image" content="{{ page_image | absolute_url }}">
+
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+
+<link rel="preload" href="{{ '/assets/fonts/eb-garamond-latin-500-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/instrument-sans-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.bvReady)document.documentElement.classList.remove('js');},3000);</script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site.title | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "publisher": { "@type": "Organization", "name": {{ site.legal.company | jsonify }}, "logo": { "@type": "ImageObject", "url": {{ '/assets/img/icon-512.png' | absolute_url | jsonify }} } }
+}
+</script>

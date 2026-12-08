@@ -1,0 +1,21 @@
+---
+layout: default
+title: Stories
+permalink: /stories/
+description: Philosophical stories from the lives and writing of the Stoics, each with one small thing to try today.
+---
+{%- assign list = site.stories | where_exp: "d", "d.published != false" | sort: "date" | reverse -%}
+<header class="wrap wrap--text text-page__head">
+  <p class="kicker">Stories</p>
+  <h1 class="h-page">Stories</h1>
+  <p class="lead">Moments from the lives and writing of the Stoics, told in full, each with one small thing to try today.</p>
+</header>
+<section class="wrap section section--tight">
+  <div class="grid-3">
+    {%- for d in list %}
+    {% include card.html piece=d delay=forloop.index0 %}
+    {%- endfor %}
+  </div>
+  {%- if list.size == 0 %}<p class="muted">New stories are added here as they are written. <a href="{{ '/start/' | relative_url }}">Start here</a> in the meantime.</p>{% endif %}
+</section>
+{% include app-band.html %}

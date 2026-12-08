@@ -1,0 +1,12 @@
+{%- comment -%}
+  App Store button. Put Apple's official badge at /assets/img/app-store-badge.svg
+  (download it from https://tools.applemarketingtools.com) and it is used
+  automatically. Until then a plain text button is shown.
+  Usage: {% include app-store-button.html dark=true %}
+{%- endcomment -%}
+{%- assign badge = site.static_files | where: "path", "/assets/img/app-store-badge.svg" | first -%}
+{%- if badge -%}
+<a class="store-badge" href="{{ site.app.store_url }}"><img src="{{ '/assets/img/app-store-badge.svg' | relative_url }}" alt="Download on the App Store" width="162" height="54"></a>
+{%- else -%}
+<a class="store-btn{% if include.dark %} store-btn--dark{% endif %}" href="{{ site.app.store_url }}" aria-label="Download BeVirtus on the App Store"><small>Download on the</small><strong>App Store</strong></a>
+{%- endif -%}

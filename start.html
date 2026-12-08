@@ -1,0 +1,62 @@
+---
+layout: default
+title: Start here
+permalink: /start/
+description: Stoicism in plain words. A ten-minute introduction to the Stoics, their one big idea and three teachers worth knowing, then five pieces to read first.
+---
+{%- assign all = site.stories | concat: site.essays | where_exp: "d", "d.published != false" -%}
+{%- assign starters = all | where_exp: "d", "d.start" | sort: "start" -%}
+
+<header class="wrap wrap--text text-page__head">
+  <p class="kicker">Start here</p>
+  <h1 class="h-page">Stoicism in plain words</h1>
+  <p class="lead">A ten-minute introduction{% if starters.size > 0 %}, then {% if starters.size == 1 %}one piece{% else %}{{ starters.size }} pieces{% endif %} to read first{% endif %}.</p>
+</header>
+
+<div class="wrap wrap--text prose prose--serif">
+  <p class="numeral">I</p>
+  <h2>What Stoicism is</h2>
+  <p>Stoicism began in Athens around 300 BCE, taught in a painted porch, the stoa, that gave it its name. It is less a set of beliefs than a daily training: how to stay steady, fair and useful when life does not go your way.</p>
+  <p>Its teachers were not monks. One was an emperor, one a statesman, one a former slave. They wrote for people with jobs, families and bad days.</p>
+
+  <p class="numeral">II</p>
+  <h2>The idea underneath it all</h2>
+  <p>Some things are up to you: your judgments, your choices, how you act. Most things are not: other people, the weather, the past, what happens next. Peace comes from putting your effort only into the first list.</p>
+  <aside class="idea">
+    <blockquote>“Of things some are in our power, and others are not.”</blockquote>
+    <p class="idea__cite">Epictetus · Enchiridion 1 · translated by George Long, 1877</p>
+  </aside>
+
+  <p class="numeral">III</p>
+  <h2>Three teachers to know</h2>
+</div>
+
+<div class="wrap wrap--wide grid-3 teachers-cards">
+  {%- for t in site.data.teachers %}
+  <div class="teacher-card" data-reveal data-delay="{{ forloop.index0 }}">
+    <img src="{{ t.image | relative_url }}" alt="Marble bust of {{ t.name }}" width="720" height="720" loading="lazy">
+    <div class="teacher-card__body">
+      <h3 class="teacher__name">{{ t.name }}</h3>
+      <p class="muted">{{ t.long }}</p>
+    </div>
+  </div>
+  {%- endfor %}
+</div>
+
+{%- if starters.size > 0 %}
+<section class="wrap wrap--text section" aria-labelledby="first-h">
+  <p class="numeral">IV</p>
+  <h2 id="first-h" class="h-section">{% if starters.size == 1 %}A piece to read first{% else %}{{ starters.size }} pieces to read first{% endif %}</h2>
+  <ol class="reading-list">
+    {%- for d in starters limit: 5 %}
+    {%- assign words = d.content | strip_html | number_of_words -%}
+    {%- assign mins = words | divided_by: 220 | floor | plus: 1 %}
+    <li><a href="{{ d.url | relative_url }}"><span class="reading-list__n">{{ forloop.index }}</span><span><span class="reading-list__title">{{ d.title }}</span><span class="reading-list__meta">{{ d.kind }} · {{ d.read_time | default: mins }} min{% if d.start_note %} · {{ d.start_note }}{% endif %}</span></span></a></li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- else %}
+<div class="section--tight"></div>
+{%- endif %}
+
+{% include app-band.html %}
